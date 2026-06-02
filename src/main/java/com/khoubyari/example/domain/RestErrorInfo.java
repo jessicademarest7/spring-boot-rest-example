@@ -1,6 +1,6 @@
 package com.khoubyari.example.domain;
 
-import javax.xml.bind.annotation.XmlRootElement;
+import jakarta.xml.bind.annotation.XmlRootElement;
 
 /*
  * A sample class for adding error information in the response

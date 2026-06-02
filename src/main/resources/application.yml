@@ -2,26 +2,26 @@
 ### This file is in Yaml format but you can also configure spring boot using the traditional
 ### Java properties file format. 
 
-spring.jmx:
-   enabled: false
-
-spring.datasource:
-    driverClassName: org.h2.Driver
+spring:
+  jmx:
+    enabled: false
+  datasource:
+    driver-class-name: org.h2.Driver
     url: jdbc:h2:mem:bootexample;MODE=MySQL
+    username: sa
+    password:
 
 server:
   port: 8090
 
-#todo: make sure to always enable security in production
-security:
-  basic:
-    enabled: false
-
 #management endpoints on a separate port
 management:
-  port: 8091
-  security:
-    enabled: false # management port is internal only. no need to secure it.
+  server:
+    port: 8091
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,env
 
 #default project info followed by actual injected pom-specified values.
 project:
@@ -37,21 +37,28 @@ info:
 
 hotel.service:
   name: 'default profile:'
+
+# SpringDoc OpenAPI config
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
 ---
 spring:
-  profiles: test
+  config:
+    activate:
+      on-profile: test
   h2:
     console:
       enabled: true
-
-spring.jpa:
-    hibernate.ddl-auto: create-drop
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
 
 hotel.service:
   name: 'test profile:'
   
 logging:
-  file: boot_example.log
-  org.hibernate: INFO
-
- 
+  file:
+    name: boot_example.log
+  level:
+    org.hibernate: INFO

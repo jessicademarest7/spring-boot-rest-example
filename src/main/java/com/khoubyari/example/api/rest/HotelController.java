@@ -1,8 +1,8 @@
 package com.khoubyari.example.api.rest;
 
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 import com.khoubyari.example.domain.Hotel;
 import com.khoubyari.example.exception.DataFormatException;
@@ -13,8 +13,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 /*
  * Demonstrates how to set up RESTful API endpoints using Spring MVC
@@ -22,7 +22,7 @@ import javax.servlet.http.HttpServletResponse;
 
 @RestController
 @RequestMapping(value = "/example/v1/hotels")
-@Api(tags = {"hotels"})
+@Tag(name = "hotels")
 public class HotelController extends AbstractRestHandler {
 
     @Autowired
@@ -33,7 +33,7 @@ public class HotelController extends AbstractRestHandler {
             consumes = {"application/json", "application/xml"},
             produces = {"application/json", "application/xml"})
     @ResponseStatus(HttpStatus.CREATED)
-    @ApiOperation(value = "Create a hotel resource.", notes = "Returns the URL of the new resource in the Location header.")
+    @Operation(summary = "Create a hotel resource.", description = "Returns the URL of the new resource in the Location header.")
     public void createHotel(@RequestBody Hotel hotel,
                                  HttpServletRequest request, HttpServletResponse response) {
         Hotel createdHotel = this.hotelService.createHotel(hotel);
@@ -44,12 +44,12 @@ public class HotelController extends AbstractRestHandler {
             method = RequestMethod.GET,
             produces = {"application/json", "application/xml"})
     @ResponseStatus(HttpStatus.OK)
-    @ApiOperation(value = "Get a paginated list of all hotels.", notes = "The list is paginated. You can provide a page number (default 0) and a page size (default 100)")
+    @Operation(summary = "Get a paginated list of all hotels.", description = "The list is paginated. You can provide a page number (default 0) and a page size (default 100)")
     public
     @ResponseBody
-    Page<Hotel> getAllHotel(@ApiParam(value = "The page number (zero-based)", required = true)
+    Page<Hotel> getAllHotel(@Parameter(description = "The page number (zero-based)", required = true)
                                       @RequestParam(value = "page", required = true, defaultValue = DEFAULT_PAGE_NUM) Integer page,
-                                      @ApiParam(value = "Tha page size", required = true)
+                                      @Parameter(description = "The page size", required = true)
                                       @RequestParam(value = "size", required = true, defaultValue = DEFAULT_PAGE_SIZE) Integer size,
                                       HttpServletRequest request, HttpServletResponse response) {
         return this.hotelService.getAllHotels(page, size);
@@ -59,15 +59,14 @@ public class HotelController extends AbstractRestHandler {
             method = RequestMethod.GET,
             produces = {"application/json", "application/xml"})
     @ResponseStatus(HttpStatus.OK)
-    @ApiOperation(value = "Get a single hotel.", notes = "You have to provide a valid hotel ID.")
+    @Operation(summary = "Get a single hotel.", description = "You have to provide a valid hotel ID.")
     public
     @ResponseBody
-    Hotel getHotel(@ApiParam(value = "The ID of the hotel.", required = true)
+    Hotel getHotel(@Parameter(description = "The ID of the hotel.", required = true)
                              @PathVariable("id") Long id,
                              HttpServletRequest request, HttpServletResponse response) throws Exception {
         Hotel hotel = this.hotelService.getHotel(id);
         checkResourceFound(hotel);
-        //todo: http://goo.gl/6iNAkz
         return hotel;
     }
 
@@ -76,8 +75,8 @@ public class HotelController extends AbstractRestHandler {
             consumes = {"application/json", "application/xml"},
             produces = {"application/json", "application/xml"})
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @ApiOperation(value = "Update a hotel resource.", notes = "You have to provide a valid hotel ID in the URL and in the payload. The ID attribute can not be updated.")
-    public void updateHotel(@ApiParam(value = "The ID of the existing hotel resource.", required = true)
+    @Operation(summary = "Update a hotel resource.", description = "You have to provide a valid hotel ID in the URL and in the payload. The ID attribute can not be updated.")
+    public void updateHotel(@Parameter(description = "The ID of the existing hotel resource.", required = true)
                                  @PathVariable("id") Long id, @RequestBody Hotel hotel,
                                  HttpServletRequest request, HttpServletResponse response) {
         checkResourceFound(this.hotelService.getHotel(id));
@@ -90,8 +89,8 @@ public class HotelController extends AbstractRestHandler {
             method = RequestMethod.DELETE,
             produces = {"application/json", "application/xml"})
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @ApiOperation(value = "Delete a hotel resource.", notes = "You have to provide a valid hotel ID in the URL. Once deleted the resource can not be recovered.")
-    public void deleteHotel(@ApiParam(value = "The ID of the existing hotel resource.", required = true)
+    @Operation(summary = "Delete a hotel resource.", description = "You have to provide a valid hotel ID in the URL. Once deleted the resource can not be recovered.")
+    public void deleteHotel(@Parameter(description = "The ID of the existing hotel resource.", required = true)
                                  @PathVariable("id") Long id, HttpServletRequest request,
                                  HttpServletResponse response) {
         checkResourceFound(this.hotelService.getHotel(id));

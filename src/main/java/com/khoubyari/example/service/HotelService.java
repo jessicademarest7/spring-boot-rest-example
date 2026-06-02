@@ -5,8 +5,6 @@ import com.khoubyari.example.dao.jpa.HotelRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.actuate.metrics.CounterService;
-import org.springframework.boot.actuate.metrics.GaugeService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -22,12 +20,6 @@ public class HotelService {
     @Autowired
     private HotelRepository hotelRepository;
 
-    @Autowired
-    CounterService counterService;
-
-    @Autowired
-    GaugeService gaugeService;
-
     public HotelService() {
     }
 
@@ -36,7 +28,7 @@ public class HotelService {
     }
 
     public Hotel getHotel(long id) {
-        return hotelRepository.findOne(id);
+        return hotelRepository.findById(id).orElse(null);
     }
 
     public void updateHotel(Hotel hotel) {
@@ -44,16 +36,11 @@ public class HotelService {
     }
 
     public void deleteHotel(Long id) {
-        hotelRepository.delete(id);
+        hotelRepository.deleteById(id);
     }
 
-    //http://goo.gl/7fxvVf
     public Page<Hotel> getAllHotels(Integer page, Integer size) {
-        Page pageOfHotels = hotelRepository.findAll(new PageRequest(page, size));
-        // example of adding to the /metrics
-        if (size > 50) {
-            counterService.increment("Khoubyari.HotelService.getAll.largePayload");
-        }
+        Page<Hotel> pageOfHotels = hotelRepository.findAll(PageRequest.of(page, size));
         return pageOfHotels;
     }
 }
