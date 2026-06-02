@@ -1,7 +1,7 @@
 package com.khoubyari.example.domain;
 
-import javax.persistence.*;
-import javax.xml.bind.annotation.*;
+import jakarta.persistence.*;
+import jakarta.xml.bind.annotation.*;
 
 /*
  * a simple domain entity doubling as a DTO
@@ -13,7 +13,7 @@ import javax.xml.bind.annotation.*;
 public class Hotel {
 
     @Id
-    @GeneratedValue()
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
     @Column(nullable = false)
