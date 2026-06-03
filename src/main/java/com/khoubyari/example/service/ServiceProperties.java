@@ -3,16 +3,13 @@ package com.khoubyari.example.service;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 
-/*
- * demonstrates how service-specific properties can be injected
- */
-@ConfigurationProperties(prefix = "hotel.service", ignoreUnknownFields = false)
+@ConfigurationProperties(prefix = "hotel.service")
 @Component
 public class ServiceProperties {
 
-    @NotNull // you can also create configurationPropertiesValidator
+    @NotNull
 	private String name = "Empty";
 
 	public String getName() {

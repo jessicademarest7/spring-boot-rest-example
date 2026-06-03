@@ -1,31 +1,25 @@
 package com.khoubyari.example.domain;
 
-import javax.persistence.*;
-import javax.xml.bind.annotation.*;
+import jakarta.persistence.*;
 
-/*
- * a simple domain entity doubling as a DTO
- */
 @Entity
 @Table(name = "hotel")
-@XmlRootElement
-@XmlAccessorType(XmlAccessType.FIELD)
 public class Hotel {
 
     @Id
-    @GeneratedValue()
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
     @Column(nullable = false)
     private String name;
 
-    @Column()
+    @Column
     private String description;
 
-    @Column()
+    @Column
     String city;
 
-    @Column()
+    @Column
     private int rating;
 
     public Hotel() {
@@ -41,7 +35,6 @@ public class Hotel {
         return this.id;
     }
 
-    // for tests ONLY
     public void setId(long id) {
         this.id = id;
     }
