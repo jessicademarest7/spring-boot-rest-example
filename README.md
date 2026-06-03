@@ -1,19 +1,19 @@
 # Spring Boot "Microservice" Example Project
 
-This is a sample Java / Maven / Spring Boot (version 1.5.6) application that can be used as a starter for creating a microservice complete with built-in health check, metrics and much more. I hope it helps you.
+This is a sample Java / Maven / Spring Boot (version 3.2.x) application that can be used as a starter for creating a microservice complete with built-in health check, metrics and much more. I hope it helps you.
 
 ## How to Run 
 
-This application is packaged as a war which has Tomcat 8 embedded. No Tomcat or JBoss installation is necessary. You run it using the ```java -jar``` command.
+This application is packaged as a jar with embedded Tomcat. No Tomcat or JBoss installation is necessary. You run it using the ```java -jar``` command.
 
 * Clone this repository 
-* Make sure you are using JDK 1.8 and Maven 3.x
+* Make sure you are using JDK 21 and Maven 3.x
 * You can build the project and run the tests by running ```mvn clean package```
 * Once successfully built, you can run the service by one of these two methods:
 ```
-        java -jar -Dspring.profiles.active=test target/spring-boot-rest-example-0.5.0.war
+        java -jar -Dspring.profiles.active=test target/spring-boot-rest-example-0.5.0.jar
 or
-        mvn spring-boot:run -Drun.arguments="spring.profiles.active=test"
+        mvn spring-boot:run -Dspring-boot.run.profiles=test
 ```
 * Check the stdout or boot_example.log file to make sure no exceptions are thrown
 
@@ -35,7 +35,7 @@ You can use this sample service to understand the conventions and configurations
 Here is what this little application demonstrates: 
 
 * Full integration with the latest **Spring** Framework: inversion of control, dependency injection, etc.
-* Packaging as a single war with embedded container (tomcat 8): No need to install a container separately on the host just run using the ``java -jar`` command
+* Packaging as a single jar with embedded container (Tomcat): No need to install a container separately on the host just run using the ``java -jar`` command
 * Demonstrates how to set up healthcheck, metrics, info, environment, etc. endpoints automatically on a configured port. Inject your own health / metrics info with a few lines of code.
 * Writing a RESTful service using annotation: supports both XML and JSON request / response; simply use desired ``Accept`` header in your request
 * Exception mapping from application exceptions to the right HTTP response with exception details in the body
@@ -100,7 +100,7 @@ RESPONSE: HTTP 204 (No Content)
 ```
 ### To view Swagger 2 API docs
 
-Run the server and browse to localhost:8090/swagger-ui.html
+Run the server and browse to localhost:8090/swagger-ui/index.html
 
 # About Spring Boot
 
